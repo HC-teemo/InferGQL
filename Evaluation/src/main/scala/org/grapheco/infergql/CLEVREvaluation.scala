@@ -73,6 +73,24 @@ class CLEVREvaluation extends Clevr1000 {
     DBWriter.db2csv(outPath+"[DB]inferGQL+cache")(db)
   }
 
+  @Test // with optimization
+  def evaluationInferGQL_opt(): Unit = {
+    implicit val db: VirtualMemGraphDB = new VirtualMemGraphDB
+    initDB(200)
+    evaluateQuery(inferGQL_queries.drop(1), outPath+"[Result]@inferGQL+opt.csv", db = db)
+    DBWriter.db2csv(outPath+"[DB]inferGQL+opt")
+  }
+
+  @Test // with cache and optimization
+  def evaluationInferGQL_cache_opt(): Unit = {
+    val cache = new LRUCache[CacheKey, CacheValue](Int.MaxValue) // unlimited cache
+    val db = new VirtualMemGraphDBWithCache(cache)
+    initDB(200)(db)
+    evaluateQuery(inferGQL_queries.drop(1), outPath+"[Result]@inferGQL+cache+opt.csv", db = db)
+    DBWriter.putCacheInto(cache)(db)
+    DBWriter.db2csv(outPath+"[DB]inferGQL+cache+opt")(db)
+  }
+
   @Test
   def evaluationUDF(): Unit = {
     implicit val db: VirtualMemGraphDB = new VirtualMemGraphDB
@@ -88,6 +106,7 @@ class CLEVREvaluation extends Clevr1000 {
     evaluateQuery(pre_queries, outPath+"[Result]@pre.csv", db = db, profile = true)
     DBWriter.db2csv(outPath+"[DB]pre")
   }
+
 }
 
 

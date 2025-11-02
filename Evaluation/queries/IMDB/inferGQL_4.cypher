@@ -4,3 +4,5 @@ WITH m, SUM(CASE WHEN s.type = 'positive' THEN 1 ELSE 0 END) AS positive_count, 
 RETURN m.title AS movie_title, toFloat(positive_count) / total_count AS positive_ratio
 ORDER BY positive_ratio DESC
 LIMIT 5
+
+// 8, 3

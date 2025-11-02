@@ -67,8 +67,8 @@ class IMDBEvaluation {
         """
           |CREATE (m:Movie {
           | title: $Series_Title,
-          | year: $Released_Year,
-          | rating: $IMDB_Rating,
+          | year: toInt($Released_Year),
+          | rating: toFloat($IMDB_Rating),
           | overview: $Overview,
           | director: $Director,
           | star1: $Star1,
@@ -137,6 +137,39 @@ class IMDBEvaluation {
     db.all_nodes.values.foreach(println(_))
     println("Rels:")
     db.all_rels.values.foreach(println(_))
+  }
+
+  @Test
+  def temp(): Unit = {
+    val db: VirtualMemGraphDB = new VirtualMemGraphDB
+    initDB(1000)(db)
+    db.runner.run(
+      """
+        |MATCH (m:Movie)  //33
+        |WHERE m.rating > 8
+        |RETURN collect(m.id)
+        |""".stripMargin, Map.empty).show()
+    db.runner.run(
+      """
+        |MATCH (d:Director {name: 'Lana Wachowski'})-[:directed]->(m:Movie) //1(1)
+        |RETURN collect(m.id)
+        |""".stripMargin, Map.empty).show()
+    db.runner.run(
+      """
+        |MATCH (actor:Person {name: 'Keanu Reeves'})-[:acted]->(movie:Movie) //1(1)
+        |RETURN collect(movie.id)
+        |""".stripMargin, Map.empty).show()
+    db.runner.run(
+      """
+        |MATCH (d:Director {name: 'Christopher Nolan'})-[:directed]->(m:Movie) //8(3)
+        |RETURN collect(m.id)
+        |""".stripMargin, Map.empty).show()
+    db.runner.run(
+      """
+        |MATCH (m:Movie) // 34， 4
+        |WHERE m.year >= 1998 AND m.year < 2000 //
+        |RETURN collect(m.id)
+        |""".stripMargin, Map.empty).show()
   }
 
   @Test

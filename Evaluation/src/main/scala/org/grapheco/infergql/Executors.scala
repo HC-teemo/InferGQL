@@ -1,5 +1,6 @@
 package org.grapheco.infergql
 
+import org.grapheco.infergql.ContainsInfer.{cropImage, size}
 import org.grapheco.infergql.udfs.VisionClient
 import org.grapheco.lynx.LynxException
 import org.grapheco.lynx.infer.cache.InferCache
@@ -166,16 +167,76 @@ class CachePropsInfer(category: String)(implicit val cache: InferCache) extends 
 
 }
 
-class CacheColorInfer(implicit override val cache: InferCache) extends CachePropsInfer("color")
-
-class CacheMaterialInfer(implicit override val cache: InferCache) extends CachePropsInfer("material")
-
 class CacheShapeInfer(implicit val cache: InferCache) extends CacheInferLabelExecutor {
   override def updateNode(node: LynxNode, label: LynxNodeLabel): LynxNode = {
     node.asInstanceOf[VTNode].update(Seq(label))
   }
 
   override def _infer(node: LynxNode): LynxNode = ShapeInfer.infer(node)
+}
+
+object SentimentInfer extends InferExpandExecutor {
+
+  override def infer(node: LynxNode): Seq[(LynxRelationship, LynxNode)] = inferValue(node)
+
+  def inferValue(node: LynxNode): Seq[(LynxRelationship, LynxNode)] = {
+    val text: String = node.property(LynxPropertyKey("content")).map {
+      case s: LynxString => s.v
+      case _ => throw new RuntimeException("content property is not a string")
+    }.getOrElse(throw new RuntimeException("content property not found"))
+
+    val maybeResult = Clients.client.textClassify(text, List("positive", "negative")).toOption
+    val out = maybeResult.map { results =>
+        val outId = TestId.nextId
+        val e = TestRelationship(
+          TestId.nextId,
+          node.id.asInstanceOf[TestId],
+          outId,
+          Some(LynxRelationshipType("hasSentiment")),
+          Map.empty
+        )
+        val n = VTNode(
+          outId,
+          Seq(LynxNodeLabel("Sentiment")),
+          Map(LynxPropertyKey("type") -> LynxString(results.getLabels(0).getLabel))
+        )
+        (e, n)
+      }
+    out.toSeq
+  }
+}
+
+object GenreInfer extends InferLinkExecutor {
+  override def infer(node: LynxNode, nodes: Seq[LynxNode]): Seq[(LynxNode, LynxRelationship, LynxNode)] = inferValue(node, nodes)
+
+  def inferValue(node: LynxNode, nodes: Seq[LynxNode]): Seq[(LynxNode, LynxRelationship, LynxNode)] = {
+    val text: String = node.property(LynxPropertyKey("overview")).map {
+      case s: LynxString => s.v
+      case _ => throw new RuntimeException("overview property is not a string")
+    }.getOrElse(throw new RuntimeException("overview property not found"))
+
+    val genres = nodes.filter(_.labels.contains(LynxNodeLabel("Genre")))
+      .flatMap { n =>
+        n.property(LynxPropertyKey("name")) collect  {
+          case LynxString(name) => name -> n
+        }
+      }.toMap
+
+    val maybeResult = Clients.client.textClassify(text, genres.keys.toList).toOption
+    maybeResult.map{ result =>
+      result.getLabelsList.asScala.toList.filter(_.getScore>0.2).map{ cl =>
+        val to = genres(cl.getLabel)
+        val rel = TestRelationship(
+          TestId.nextId,
+          node.id.asInstanceOf[TestId],
+          to.id.asInstanceOf[TestId],
+          Some(LynxRelationshipType("hasGenre")),
+          Map.empty
+        )
+        (node, rel, to)
+      }
+    }.getOrElse(Seq.empty)
+  }
 }
 
 

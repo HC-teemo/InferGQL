@@ -16,7 +16,7 @@ class VirtualMemGraphDBWithCache(val cache: CachePolicy[CacheKey, CacheValue]) e
     val adviser: InferAdviser = RemoteInferAdviser()
       .addInfer(Condition(relType = Seq("contains")), new CacheContainsInfer)
       .addInfer(Condition(), new CacheShapeInfer)
-      .addInfers(Seq("color", "material", "size")
+      .addInfers(Seq("color", "material", "size", "shape")
         .map(prop => Condition(nodeProps = Seq(prop)) -> new CachePropsInfer(prop)).toMap)
 
     override protected lazy val inferCache: InferCache = _inferCache
