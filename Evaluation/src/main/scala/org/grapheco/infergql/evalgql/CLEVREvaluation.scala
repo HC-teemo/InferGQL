@@ -1,18 +1,15 @@
-package org.grapheco.infergql
+package org.grapheco.infergql.evalgql
 
 import com.github.tototoshi.csv.CSVWriter
-import org.grapheco.infergql.udfs.VisionClient
-import org.grapheco.lynx.infer.{CatLynxValue, ProbLynxValue}
-import org.grapheco.lynx.infer.cache.core.CachePolicy
-import org.grapheco.lynx.infer.cache.{CacheKey, CacheValue, Meta}
+import org.grapheco.infergql.base.{Clients, VirtualMemGraphDB, VirtualMemGraphDBWithCache}
+import org.grapheco.infergql.helper.ClevrHelper
+import org.grapheco.lynx.infer.cache.core.NoneInferCache.{CacheKey, CacheValue}
 import org.grapheco.lynx.infer.cache.policy.LRUCache
-import org.grapheco.lynx.types.composite.LynxList
-import org.grapheco.lynx.types.structural.{LynxId, LynxNodeLabel, LynxPropertyKey}
 import org.junit.jupiter.api.Test
 
 import java.io.File
 
-class CLEVREvaluation extends Clevr1000 {
+class CLEVREvaluation extends ClevrHelper {
 
   // read .cypher file from /queries/CLEVR and make a List of String
   val CLEVR_queries = new File("queries/CLEVR").listFiles()

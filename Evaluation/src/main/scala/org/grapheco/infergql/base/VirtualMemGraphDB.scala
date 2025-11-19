@@ -1,4 +1,4 @@
-package org.grapheco.infergql
+package org.grapheco.infergql.base
 
 import org.grapheco.infergql.udfs.InferFunctions
 import org.grapheco.lynx.infer.{Condition, InferAdviser, InferEngine, RemoteInferAdviser}

@@ -1,7 +1,7 @@
 package org.grapheco.infergql.udfs
 
-import org.grapheco.infergql.ContainsInfer.{bbox2list, cropImage}
-import org.grapheco.infergql.{Clients, ShapeInfer, TestId, TestRelationship, VTNode}
+import org.grapheco.infergql.base.ContainsInfer.{bbox2list, cropImage}
+import org.grapheco.infergql.base.{Clients, ShapeInfer, TestId, TestRelationship, VTNode}
 import org.grapheco.lynx.func.LynxProcedure
 import org.grapheco.lynx.infer.{CatLynxValue, ProbLynxValue}
 import org.grapheco.lynx.types.LynxValue

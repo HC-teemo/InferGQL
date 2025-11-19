@@ -1,8 +1,10 @@
-package org.grapheco.infergql
+package org.grapheco.infergql.evalgql
 
 import com.github.tototoshi.csv.{CSVReader, CSVWriter}
+import org.grapheco.infergql._
+import org.grapheco.infergql.base.{Clients, TestId, TestRelationship, VirtualMemGraphDB, VirtualMemGraphDBWithCache}
+import org.grapheco.lynx.infer.cache.core.NoneInferCache.{CacheKey, CacheValue}
 import org.grapheco.lynx.infer.cache.policy.LRUCache
-import org.grapheco.lynx.infer.cache.{CacheKey, CacheValue}
 import org.grapheco.lynx.types.structural.{LynxNodeLabel, LynxPropertyKey, LynxRelationshipType}
 import org.junit.jupiter.api.Test
 

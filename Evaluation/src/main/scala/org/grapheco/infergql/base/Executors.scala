@@ -1,14 +1,12 @@
-package org.grapheco.infergql
+package org.grapheco.infergql.base
 
-import org.grapheco.infergql.ContainsInfer.{cropImage, size}
 import org.grapheco.infergql.udfs.VisionClient
-import org.grapheco.lynx.LynxException
-import org.grapheco.lynx.infer.cache.InferCache
-import org.grapheco.lynx.infer.{CacheInferExpandExecutor, CacheInferLabelExecutor, CacheInferPropertyExecutor, CatLynxValue, InferExpandExecutor, InferLabelExecutor, InferLinkExecutor, InferPropertyExecutor, ProbLynxValue}
+import org.grapheco.lynx.infer._
+import org.grapheco.lynx.infer.cache.core.InferCache
 import org.grapheco.lynx.types.LynxValue
 import org.grapheco.lynx.types.composite.LynxList
-import org.grapheco.lynx.types.property.{LynxInteger, LynxNumber, LynxString}
-import org.grapheco.lynx.types.structural.{LynxNode, LynxNodeLabel, LynxPropertyKey, LynxRelationship, LynxRelationshipType}
+import org.grapheco.lynx.types.property.{LynxInteger, LynxString}
+import org.grapheco.lynx.types.structural._
 import vision.Vision
 
 import java.awt.Color
@@ -18,7 +16,7 @@ import javax.imageio.ImageIO
 import scala.collection.JavaConverters.asScalaBufferConverter
 
 object Clients {
-  val host = "10.0.82.214"
+  val host = "10.0.82.2142"
   val port = 50051
   val client = new VisionClient(host, port)
 }
@@ -150,7 +148,7 @@ object ShapeInfer extends InferLabelExecutor {
 }
 
 class CacheContainsInfer(implicit val cache: InferCache) extends CacheInferExpandExecutor {
-  override val relType: Long = "contains".hashCode
+  override val relType: Int = "contains".hashCode
 
   override def _infer(node: LynxNode): Seq[(LynxRelationship, LynxNode)] = ContainsInfer.inferValue(node)
 }

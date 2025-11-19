@@ -1,16 +1,15 @@
-package org.grapheco.infergql
+package org.grapheco.infergql.base
 
 import com.typesafe.scalalogging.LazyLogging
-import org.grapheco.infergql.udfs.InferFunctions
 import org.grapheco.lynx.LynxResult
-import org.grapheco.lynx.physical.{ContextualNodeInputRef, NodeInput, NodeInputRef, RelationshipInput, StoredNodeInputRef}
+import org.grapheco.lynx.physical._
 import org.grapheco.lynx.procedure.CallableProcedure
-import org.grapheco.lynx.runner.{CypherRunner, GraphModel, Index, IndexManager, NodeFilter, Statistics, WriteTask}
+import org.grapheco.lynx.runner._
 import org.grapheco.lynx.types.composite.LynxList
 import org.grapheco.lynx.types.property.LynxInteger
-import org.grapheco.lynx.types.{LTInteger, LTString, LynxType, LynxValue}
-import org.grapheco.lynx.types.structural.{LynxId, LynxNode, LynxNodeLabel, LynxPropertyKey, LynxRelationship, LynxRelationshipType, PathTriple}
+import org.grapheco.lynx.types.structural._
 import org.grapheco.lynx.types.traits.HasVirtualProperty
+import org.grapheco.lynx.types.{LTInteger, LTString, LynxType, LynxValue}
 import org.grapheco.lynx.util.Profiler
 
 import java.util.concurrent.atomic.AtomicLong

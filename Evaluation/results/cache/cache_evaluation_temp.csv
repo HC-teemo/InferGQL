@@ -1,0 +1,9 @@
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+66.0,0.2,0.5,LCA(k=66-a=0.2-b=0.5),330,0.7,148980,0.3302070520705207,0.36902853154351556,19512,6443,124750.0,72961.0,0,12826,120750
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+132.0,0.2,0.5,None,660,0.7,224994,0.0,0.0,0,0,0.0,0.0,0,0,0
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
+k,a,b,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost
