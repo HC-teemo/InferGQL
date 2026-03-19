@@ -1,12 +1,13 @@
 package org.grapheco.infergql.base
 
-import org.grapheco.infergql.udfs.InferFunctions
+import org.grapheco.infergql.udfs.{GoldInferFunctions, InferFunctions}
 import org.grapheco.lynx.infer.{Condition, InferAdviser, InferEngine, RemoteInferAdviser}
 import org.grapheco.lynx.runner.CypherRunner
 
 class VirtualMemGraphDB extends MemGraphDB {
   override val runner: CypherRunner = new CypherRunner(graphModel = model) {
-    procedures.registerAnnotatedClass(classOf[InferFunctions])
+//    procedures.registerAnnotatedClass(classOf[InferFunctions])
+    procedures.registerAnnotatedClass(classOf[GoldInferFunctions])
 
     val adviser: InferAdviser = RemoteInferAdviser()
       .addInfer(Condition(relType = Seq("contains")), ContainsInfer)

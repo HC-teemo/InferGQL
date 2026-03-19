@@ -16,7 +16,7 @@ import javax.imageio.ImageIO
 import scala.collection.JavaConverters.asScalaBufferConverter
 
 object Clients {
-  val host = "10.0.82.2142"
+  val host = "10.0.82.214"
   val port = 50051
   val client = new VisionClient(host, port)
 }

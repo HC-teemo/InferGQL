@@ -16,7 +16,7 @@ object GoldExpand extends InferExpandExecutor {
   val data: Map[Int, GoldData.Object] = GoldData.objects
 
   override def infer(node: LynxNode): Seq[(LynxRelationship, LynxNode)] = {
-    Thread.sleep(20+Random.nextInt(5))
+//    Thread.sleep(20+Random.nextInt(5))
     node.property(LynxPropertyKey("image_index"))
       .map{case LynxInteger(v) => v.toInt}
       .flatMap(GoldData.contains.get)
@@ -41,7 +41,7 @@ object GoldProps extends InferPropertyExecutor {
   val data: Map[Int, GoldData.Object] = GoldData.objects
 
   override def infer(node: LynxNode, props: Seq[LynxPropertyKey] = Seq.empty): LynxNode = {
-    Thread.sleep(2+Random.nextInt(1))
+//    Thread.sleep(2+Random.nextInt(1))
     val id = node.id.toLynxInteger.value
     val obj = data(id.toInt)
     val n = node.asInstanceOf[VTNode]
@@ -64,7 +64,7 @@ object GoldLabel extends InferLabelExecutor {
   }
 
   def inferValue(node: LynxNode): Seq[LynxNodeLabel] = {
-    Thread.sleep(2+Random.nextInt(1))
+//    Thread.sleep(2+Random.nextInt(1))
     val id = node.id.toLynxInteger.value
     val obj = GoldData.objects(id.toInt)
     Seq(LynxNodeLabel(obj.shape))

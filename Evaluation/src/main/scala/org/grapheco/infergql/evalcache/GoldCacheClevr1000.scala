@@ -207,7 +207,7 @@ class GoldCacheClevr1000 extends ClevrHelper {
   def testDepGraph(): Unit = {
     val cap = 660
     val w = (0.5, 0.4, 0.0)
-    val policy = List("LRU", "LFU", "Random", "LCA")
+    val policy = List("LRU", "LFU", "LCA")
     // make combinations
     val writer = CSVWriter.open("results/cache/cache_evaluation_depgraph.csv")
     writer.writeRow("useDepGraph,cache_name,capacity,theta,time,hitRatio,weightedHR,gets,hits,computeCost,hitCost,invalidations,evictions,evictionsCost".split(","))
